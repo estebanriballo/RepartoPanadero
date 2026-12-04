@@ -1,4 +1,4 @@
-package repartopanadero;
+package Dominio;
 
 public class DetallesPedido {
 

@@ -1,4 +1,4 @@
-package repartopanadero;
+package Dominio;
 
 public enum EstadoPedido {
 	recibido,
@@ -7,5 +7,6 @@ public enum EstadoPedido {
 	listo,
 	entregado,
 	cancelado,
-	rechazado
+	rechazado,
+	enviado
 }

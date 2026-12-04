@@ -1,9 +1,9 @@
-package repartopanadero;
+package Dominio;
 
 public class Cliente {
 
 	private String nombre;
-	private String telefono;
+	private String teléfono;
 	private String email;
 	private String lugarEntrega;
 
