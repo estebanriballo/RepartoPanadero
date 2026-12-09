@@ -14,11 +14,6 @@ public class Propietario extends Panadero {
 		this.fechaCreacion = (fechaCreacion != null) ? (Date) fechaCreacion.clone() : new Date();
 	}
 
-	/**
-	 * Devuelve la actividad del propietario: todos los pedidos registrados.
-	 *
-	 * @return lista de pedidos (nunca null)
-	 */
 	public List<Pedido> consultarActividad() {
 		return new GestorPedidos().obtenerTodos();
 	}

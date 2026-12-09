@@ -4,13 +4,6 @@ import java.util.*;
 
 import Persistencia.AgenteBD;
 
-/**
- * Catálogo de productos disponibles en la panadería.
- *
- * <p>Combina los productos añadidos en memoria con los de la tabla
- * {@code producto} de la base de datos (vía {@link AgenteBD}). Si la base de
- * datos no está disponible, funciona solo con la lista en memoria.</p>
- */
 public class Catalogo {
 
 	private final List<Producto> productos = new ArrayList<Producto>();
@@ -18,11 +11,6 @@ public class Catalogo {
 	public Catalogo() {
 	}
 
-	/**
-	 * @return lista de productos del catálogo (copia; nunca null). Incluye los
-	 *         productos de la base de datos y los añadidos en memoria, sin
-	 *         duplicar por id.
-	 */
 	public List<Producto> obtenerProductos() {
 		Map<String, Producto> porId = new LinkedHashMap<String, Producto>();
 		// Productos de la base de datos.
@@ -49,13 +37,6 @@ public class Catalogo {
 		return new ArrayList<Producto>(porId.values());
 	}
 
-	/**
-	 * Añade un producto al catálogo (en memoria) y, si la base de datos está
-	 * disponible, lo inserta en la tabla {@code producto}.
-	 *
-	 * @param producto producto a añadir (null se ignora)
-	 * @return true si se añadió
-	 */
 	public boolean agregarProducto(Producto producto) {
 		if (producto == null) {
 			return false;
@@ -65,10 +46,7 @@ public class Catalogo {
 		return true;
 	}
 
-	/**
-	 * Elimina todos los productos del catálogo en memoria.
-	 */
-	public void limpiar() {
+        public void limpiar() {
 		productos.clear();
 	}
 

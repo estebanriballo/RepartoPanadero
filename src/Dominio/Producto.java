@@ -10,13 +10,6 @@ public class Producto {
 	public Producto() {
 	}
 
-	/**
-	 *
-	 * @param id
-	 * @param nombre
-	 * @param descripcion
-	 * @param disponibilidad
-	 */
 	public Producto(String id, String nombre, String descripcion, boolean disponibilidad) {
 		this.id = id;
 		this.nombre = nombre;
@@ -24,12 +17,6 @@ public class Producto {
 		this.disponibilidad = disponibilidad;
 	}
 
-	/**
-	 * Devuelve el nombre del producto. Si no tiene nombre, devuelve su id;
-	 * si tampoco tiene id, devuelve una cadena vacía.
-	 *
-	 * @return identificación legible del producto
-	 */
 	public String getProducto() {
 		if (nombre != null && !nombre.trim().isEmpty()) {
 			return nombre;

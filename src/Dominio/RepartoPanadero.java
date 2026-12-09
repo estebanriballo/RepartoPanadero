@@ -6,26 +6,6 @@ import Persistencia.AgenteBD;
 import Presentación.IUEnviarPedido;
 import Presentación.IURealizarPedido;
 
-/**
- * Punto de entrada de la aplicación de reparto de panadería.
- *
- * <p>Ofrece un menú por consola que utiliza la capa de Presentación
- * ({@link IURealizarPedido}, {@link IUEnviarPedido}) sobre la lógica de
- * dominio ({@link GestorPedidos}, {@link GestorUsuario}, {@link Catalogo})
- * y la persistencia ({@link AgenteBD}).</p>
- *
- * <p><b>Es necesario autenticarse antes</b>: hasta que no haya un usuario
- * autenticado, las únicas opciones son <i>autenticarse</i>, <i>registrar
- * usuario</i> y <i>salir</i>. Una vez autenticado, el menú muestra
- * <b>únicamente las tareas del tipo de usuario</b>:</p>
- * <ul>
- *   <li><b>Cliente</b> (rol {@code cliente}): ver catálogo, realizar pedido, consultar estado.</li>
- *   <li><b>Panadero</b> (rol {@code panadero}): ver pedidos, ver detalle.</li>
- *   <li><b>Obrador</b> (rol {@code obrador}): + ver pedidos a preparar, preparar.</li>
- *   <li><b>Dependiente</b> (rol {@code dependiente}): + ver listos, actualizar estado, enviar, cancelar, rechazar, entregar.</li>
- *   <li><b>Propietario</b> (rol {@code propietario}): + consultar actividad.</li>
- * </ul>
- */
 public class RepartoPanadero {
 
     public static void main(String[] args) {
@@ -351,8 +331,7 @@ public class RepartoPanadero {
             return;
         }
         String contraseña = leerContraseña(in, "Contraseña: "); // no se muestra al escribir
-        System.out.println("Tipo de usuario: " + String.join(" | ", GestorUsuario.ROLES_REGISTRO)
-                + "   (el rol 'usuario' no se puede elegir)");
+        System.out.println("Tipo de usuario: " + String.join(" | ", GestorUsuario.ROLES_REGISTRO));
         String rol = leerLinea(in, "Rol: ");
         if (!GestorUsuario.rolRegistroPermitido(rol)) {
             System.out.println("Rol no válido. Elige uno de: " + String.join(", ", GestorUsuario.ROLES_REGISTRO)
@@ -496,10 +475,6 @@ public class RepartoPanadero {
                 : "No se ha podido " + verbo + " el pedido (inexistente o transición no válida).");
     }
 
-    // ------------------------------------------------------------------
-    // Impresión / lectura / helpers
-    // ------------------------------------------------------------------
-
     private void listarPedidos(List<Pedido> pedidos) {
         listarPedidos(pedidos, "Pedidos");
     }
@@ -559,12 +534,6 @@ public class RepartoPanadero {
         return in.nextLine();
     }
 
-    /**
-     * Lee una contraseña <b>sin mostrarla</b> mientras se escribe. En una
-     * consola interactiva usa {@link java.io.Console#readPassword}; si no hay
-     * consola (IDE, entrada redirigida) recurre a leer una línea normal, ya
-     * que no hay eco de terminal que ocultar. La contraseña nunca se imprime.
-     */
     private static String leerContraseña(Scanner in, String prompt) {
         java.io.Console console = System.console();
         if (console != null) {

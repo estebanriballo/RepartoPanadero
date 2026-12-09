@@ -14,9 +14,6 @@ public class IUEnviarPedido {
 		this.gestorPedidos = new GestorPedidos();
 	}
 
-	/**
-	 * Muestra los pedidos listos para enviar.
-	 */
 	public void mostrarPedidoListo() {
 		List<Pedido> listos = gestorPedidos.obtenerPedidosListos();
 		System.out.println("Pedidos listos para enviar:");
@@ -32,21 +29,10 @@ public class IUEnviarPedido {
 		}
 	}
 
-	/**
-	 * Selecciona un pedido por su referencia.
-	 *
-	 * @param referencia referencia del pedido
-	 */
 	public void seleccionarPedido(String referencia) {
 		this.referencia = referencia;
 	}
 
-	/**
-	 * Envía un pedido listo, marcándolo como {@link EstadoPedido#enviado},
-	 * y muestra el resultado.
-	 *
-	 * @param referencia referencia del pedido
-	 */
 	public void enviarPedido(String referencia) {
 		this.referencia = referencia;
 		boolean ok = gestorPedidos.enviarPedido(referencia, usuario);
@@ -57,11 +43,6 @@ public class IUEnviarPedido {
 		}
 	}
 
-	/**
-	 * Muestra un mensaje de resultado al usuario.
-	 *
-	 * @param mensaje mensaje a mostrar
-	 */
 	public void mostrarResultado(String mensaje) {
 		System.out.println(mensaje != null ? mensaje : "");
 	}

@@ -5,40 +5,17 @@ import java.util.*;
 
 import Persistencia.AgenteBD;
 
-/**
- * Gestor de pedidos. Mantiene el registro de pedidos y controla su ciclo de
- * vida.
- *
- * <p>El registro se guarda en memoria (compartido entre instancias) y, si la
- * base de datos está disponible, se sincroniza con la tabla {@code pedido}
- * (y las líneas con {@code detalle_pedido}) a través de {@link AgenteBD}. Si
- * la base de datos no está disponible, funciona solo con la memoria.</p>
- */
 public class GestorPedidos {
 
-	/** Registro en memoria de pedidos, indexado por referencia. */
 	private static final Map<String, Pedido> PEDIDOS =
 			Collections.synchronizedMap(new LinkedHashMap<String, Pedido>());
 
 	private static final SimpleDateFormat FECHA_BD = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
 
-	/**
-	 * Crea un pedido a partir de los datos del encargo.
-	 *
-	 * @param datos datos del encargo; deben pasar {@link DatosEncargo#validarEncargo()}
-	 * @return la referencia única del pedido creado, o null si los datos no son válidos
-	 */
 	public String crearPedido(DatosEncargo datos) {
 		return crearPedido(datos, null);
 	}
 
-	/**
-	 * Crea un pedido con líneas de detalle.
-	 *
-	 * @param datos datos del encargo; deben pasar {@link DatosEncargo#validarEncargo()}
-	 * @param detalles líneas de detalle (producto + cantidad + observaciones); puede ser null
-	 * @return la referencia única del pedido creado, o null si los datos no son válidos
-	 */
 	public String crearPedido(DatosEncargo datos, List<DetallesPedido> detalles) {
 		if (datos == null || !datos.validarEncargo()) {
 			return null;
@@ -61,12 +38,6 @@ public class GestorPedidos {
 		return referencia;
 	}
 
-	/**
-	 * Busca un pedido por su referencia.
-	 *
-	 * @param referencia referencia del pedido
-	 * @return el pedido, o null si no existe
-	 */
 	public Pedido consultarEstado(String referencia) {
 		if (referencia == null || referencia.trim().isEmpty()) {
 			return null;
@@ -83,14 +54,6 @@ public class GestorPedidos {
 		return bd;
 	}
 
-	/**
-	 * Cambia el estado de un pedido si la transición es válida.
-	 *
-	 * @param referencia referencia del pedido
-	 * @param nuevoEstado estado destino
-	 * @param usuario usuario que realiza el cambio (puede ser null)
-	 * @return true si el estado cambió
-	 */
 	public boolean cambiarEstado(String referencia, EstadoPedido nuevoEstado, Usuario usuario) {
 		Pedido pedido = consultarEstado(referencia);
 		if (pedido == null) {
@@ -103,20 +66,10 @@ public class GestorPedidos {
 		return true;
 	}
 
-	/**
-	 * @return lista de pedidos en estado {@link EstadoPedido#listo}
-	 */
 	public List<Pedido> obtenerPedidosListos() {
 		return obtenerPedidosPorEstado(EstadoPedido.listo);
 	}
 
-	/**
-	 * Marca un pedido listo como enviado.
-	 *
-	 * @param referencia referencia del pedido
-	 * @param usuario usuario que realiza el envío (puede ser null)
-	 * @return true si el pedido pasó a {@link EstadoPedido#enviado}
-	 */
 	public boolean enviarPedido(String referencia, Usuario usuario) {
 		return cambiarEstado(referencia, EstadoPedido.enviado, usuario);
 	}
@@ -125,9 +78,6 @@ public class GestorPedidos {
 	// Utilidades adicionales
 	// ------------------------------------------------------------------
 
-	/**
-	 * @return copia de la lista de todos los pedidos conocidos (memoria + BD)
-	 */
 	public List<Pedido> obtenerTodos() {
 		Map<String, Pedido> merged = new LinkedHashMap<String, Pedido>();
 		for (Pedido p : cargarListaBD(null)) {
@@ -141,10 +91,6 @@ public class GestorPedidos {
 		return new ArrayList<Pedido>(merged.values());
 	}
 
-	/**
-	 * @param estado estado a filtrar
-	 * @return lista de pedidos en el estado indicado (memoria + BD)
-	 */
 	public List<Pedido> obtenerPedidosPorEstado(EstadoPedido estado) {
 		List<Pedido> resultado = new ArrayList<Pedido>();
 		if (estado == null) {
@@ -171,12 +117,6 @@ public class GestorPedidos {
 		return resultado;
 	}
 
-	/**
-	 * Registra un pedido ya creado.
-	 *
-	 * @param pedido pedido a registrar (debe tener referencia no vacía)
-	 * @return true si se registró
-	 */
 	public boolean registrarPedido(Pedido pedido) {
 		if (pedido == null || pedido.getReferencia() == null || pedido.getReferencia().trim().isEmpty()) {
 			return false;
@@ -185,9 +125,6 @@ public class GestorPedidos {
 		return true;
 	}
 
-	/**
-	 * Elimina todos los pedidos registrados (memoria y base de datos).
-	 */
 	public void limpiar() {
 		PEDIDOS.clear();
 		try {
@@ -324,10 +261,6 @@ public class GestorPedidos {
 		p.setEstado(estadoDesdeStr(estado));
 		return p;
 	}
-
-	// ------------------------------------------------------------------
-	// Helpers
-	// ------------------------------------------------------------------
 
 	private static String estadoStr(EstadoPedido e) {
 		return (e != null) ? e.name() : EstadoPedido.recibido.name();

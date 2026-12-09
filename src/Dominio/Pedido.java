@@ -15,25 +15,11 @@ public class Pedido {
 	private EstadoPedido estado;
 	private final List<DetallesPedido> detalles = new ArrayList<DetallesPedido>();
 
-	/**
-	 * Crea un pedido vacío. El estado inicial es {@link EstadoPedido#recibido}
-	 * y la fecha de solicitud es el momento actual.
-	 */
 	public Pedido() {
 		this.estado = EstadoPedido.recibido;
 		this.fechaSol = new Date();
 	}
 
-	/**
-	 *
-	 * @param referencia
-	 * @param fechaSol
-	 * @param fechaEntrega
-	 * @param lugarEntrega
-	 * @param alergenos
-	 * @param notas
-	 * @param estado
-	 */
 	public Pedido(String referencia, Date fechaSol, Date fechaEntrega, String lugarEntrega,
 			String alergenos, String notas, EstadoPedido estado) {
 		this.referencia = referencia;
@@ -45,12 +31,6 @@ public class Pedido {
 		this.estado = (estado != null) ? estado : EstadoPedido.recibido;
 	}
 
-	/**
-	 * Genera una referencia única para el pedido, la asigna al campo
-	 * {@code referencia} y la devuelve.
-	 *
-	 * @return la referencia generada (nunca null ni vacía)
-	 */
 	public String generearReferencia() {
 		String ref = "PED-"
 				+ String.format(Locale.ROOT, "%1$tY%1$tm%1$td", new Date())
@@ -60,25 +40,6 @@ public class Pedido {
 		return ref;
 	}
 
-	/**
-	 * Comprueba si el pedido puede pasar del estado actual al estado
-	 * {@code nuevoEstado}.
-	 *
-	 * <p>Ciclo de vida admitido:</p>
-	 * <ul>
-	 *   <li>recibido &rarr; confirmado | rechazado | cancelado</li>
-	 *   <li>confirmado &rarr; enPreparacion | rechazado | cancelado</li>
-	 *   <li>enPreparacion &rarr; listo | cancelado</li>
-	 *   <li>listo &rarr; enviado | entregado | cancelado</li>
-	 *   <li>enviado &rarr; entregado | cancelado</li>
-	 *   <li>entregado, cancelado, rechazado: estados finales, sin salida</li>
-	 * </ul>
-	 * Una transición al mismo estado no se considera válida y un
-	 * {@code nuevoEstado} null nunca es válido.
-	 *
-	 * @param nuevoEstado estado al que se quiere pasar
-	 * @return true si la transición es válida
-	 */
 	public boolean validarPedido(EstadoPedido nuevoEstado) {
 		if (nuevoEstado == null) {
 			return false;
@@ -116,13 +77,6 @@ public class Pedido {
 		}
 	}
 
-	/**
-	 * Cambia el estado del pedido a {@code nuevoEstado} si la transición es
-	 * válida (ver {@link #validarPedido(EstadoPedido)}). Si no es válida, el
-	 * estado no cambia.
-	 *
-	 * @param nuevoEstado estado al que se quiere pasar
-	 */
 	public void cambiarEstado(EstadoPedido nuevoEstado) {
 		if (validarPedido(nuevoEstado)) {
 			this.estado = nuevoEstado;
@@ -130,10 +84,6 @@ public class Pedido {
 		}
 	}
 
-	/**
-	 * Best-effort: refleja el estado en la tabla {@code pedido} si la base de
-	 * datos está disponible. Nunca lanza.
-	 */
 	private void sincronizarEstadoBD() {
 		if (referencia == null || referencia.trim().isEmpty() || estado == null) {
 			return;
@@ -207,18 +157,10 @@ public class Pedido {
 		this.estado = estado;
 	}
 
-	/**
-	 * @return líneas de detalle del pedido (nunca null)
-	 */
 	public List<DetallesPedido> getDetalles() {
 		return new ArrayList<DetallesPedido>(detalles);
 	}
 
-	/**
-	 * Añade una línea de detalle al pedido.
-	 *
-	 * @param detalle detalle a añadir (null se ignora)
-	 */
 	public void addDetalle(DetallesPedido detalle) {
 		if (detalle != null) {
 			this.detalles.add(detalle);

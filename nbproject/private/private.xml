@@ -3,21 +3,24 @@
     <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
         <group>
-            <file>file:/C:/Users/esteb/Documents/NetBeansProjects/RepartoPanadero/src/repartopanadero/RepartoPanadero.java</file>
-            <file>file:/C:/Users/esteb/Documents/NetBeansProjects/RepartoPanadero/src/repartopanadero/EstadoPedido.java</file>
-            <file>file:/C:/Users/esteb/Documents/NetBeansProjects/RepartoPanadero/src/repartopanadero/Catalogo.java</file>
-            <file>file:/C:/Users/esteb/Documents/NetBeansProjects/RepartoPanadero/src/repartopanadero/Cliente.java</file>
-            <file>file:/C:/Users/esteb/Documents/NetBeansProjects/RepartoPanadero/src/repartopanadero/DatosEncargo.java</file>
-            <file>file:/C:/Users/esteb/Documents/NetBeansProjects/RepartoPanadero/src/repartopanadero/Dependiente.java</file>
-            <file>file:/C:/Users/esteb/Documents/NetBeansProjects/RepartoPanadero/src/repartopanadero/GestorUsuario.java</file>
-            <file>file:/C:/Users/esteb/Documents/NetBeansProjects/RepartoPanadero/src/repartopanadero/GestorPedidos.java</file>
-            <file>file:/C:/Users/esteb/Documents/NetBeansProjects/RepartoPanadero/src/repartopanadero/Obrador.java</file>
-            <file>file:/C:/Users/esteb/Documents/NetBeansProjects/RepartoPanadero/src/repartopanadero/Panadero.java</file>
-            <file>file:/C:/Users/esteb/Documents/NetBeansProjects/RepartoPanadero/src/repartopanadero/Pedido.java</file>
-            <file>file:/C:/Users/esteb/Documents/NetBeansProjects/RepartoPanadero/src/repartopanadero/Producto.java</file>
-            <file>file:/C:/Users/esteb/Documents/NetBeansProjects/RepartoPanadero/src/repartopanadero/Propietario.java</file>
-            <file>file:/C:/Users/esteb/Documents/NetBeansProjects/RepartoPanadero/src/repartopanadero/Usuario.java</file>
-            <file>file:/C:/Users/esteb/Documents/NetBeansProjects/RepartoPanadero/src/repartopanadero/DetallesPedido.java</file>
+            <file>file:/C:/Users/esteb/Documents/NetBeansProjects/RepartoPanadero/src/Dominio/RepartoPanadero.java</file>
+            <file>file:/C:/Users/esteb/Documents/NetBeansProjects/RepartoPanadero/src/Dominio/Catalogo.java</file>
+            <file>file:/C:/Users/esteb/Documents/NetBeansProjects/RepartoPanadero/src/Dominio/Cliente.java</file>
+            <file>file:/C:/Users/esteb/Documents/NetBeansProjects/RepartoPanadero/src/Dominio/Dependiente.java</file>
+            <file>file:/C:/Users/esteb/Documents/NetBeansProjects/RepartoPanadero/src/Dominio/DatosEncargo.java</file>
+            <file>file:/C:/Users/esteb/Documents/NetBeansProjects/RepartoPanadero/src/Dominio/DetallesPedido.java</file>
+            <file>file:/C:/Users/esteb/Documents/NetBeansProjects/RepartoPanadero/src/Dominio/EstadoPedido.java</file>
+            <file>file:/C:/Users/esteb/Documents/NetBeansProjects/RepartoPanadero/src/Dominio/GestorPedidos.java</file>
+            <file>file:/C:/Users/esteb/Documents/NetBeansProjects/RepartoPanadero/src/Dominio/GestorUsuario.java</file>
+            <file>file:/C:/Users/esteb/Documents/NetBeansProjects/RepartoPanadero/src/Dominio/Obrador.java</file>
+            <file>file:/C:/Users/esteb/Documents/NetBeansProjects/RepartoPanadero/src/Dominio/Panadero.java</file>
+            <file>file:/C:/Users/esteb/Documents/NetBeansProjects/RepartoPanadero/src/Dominio/Pedido.java</file>
+            <file>file:/C:/Users/esteb/Documents/NetBeansProjects/RepartoPanadero/src/Dominio/Producto.java</file>
+            <file>file:/C:/Users/esteb/Documents/NetBeansProjects/RepartoPanadero/src/Dominio/Propietario.java</file>
+            <file>file:/C:/Users/esteb/Documents/NetBeansProjects/RepartoPanadero/src/Dominio/Usuario.java</file>
+            <file>file:/C:/Users/esteb/Documents/NetBeansProjects/RepartoPanadero/src/Persistencia/AgenteBD.java</file>
+            <file>file:/C:/Users/esteb/Documents/NetBeansProjects/RepartoPanadero/src/Presentación/IUEnviarPedido.java</file>
+            <file>file:/C:/Users/esteb/Documents/NetBeansProjects/RepartoPanadero/src/Presentación/IURealizarPedido.java</file>
         </group>
     </open-files>
 </project-private>

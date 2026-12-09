@@ -13,9 +13,6 @@ public class Obrador extends Panadero {
 		this.zonaTrabajo = zonaTrabajo;
 	}
 
-	/**
-	 * @return pedidos recibidos o confirmados pendientes de preparar (nunca null)
-	 */
 	public List<Pedido> obtenerPedidosPreparar() {
 		GestorPedidos gestor = new GestorPedidos();
 		List<Pedido> resultado = new ArrayList<Pedido>();
@@ -24,13 +21,6 @@ public class Obrador extends Panadero {
 		return resultado;
 	}
 
-	/**
-	 * Pone un pedido en preparación. Un pedido recién recibido se confirma
-	 * implícitamente y pasa a estado {@link EstadoPedido#enPreparacion}; los
-	 * pedidos en otro estado o null no se modifican.
-	 *
-	 * @param pedido pedido a preparar
-	 */
 	public void preparacion(Pedido pedido) {
 		if (pedido == null) {
 			return;

@@ -15,16 +15,6 @@ public class DatosEncargo {
 	public DatosEncargo() {
 	}
 
-	/**
-	 *
-	 * @param nombre
-	 * @param telefono
-	 * @param email
-	 * @param lugarEntrega
-	 * @param fechaEntrega
-	 * @param alergenos
-	 * @param notas
-	 */
 	public DatosEncargo(String nombre, String telefono, String email, String lugarEntrega,
 			Date fechaEntrega, String alergenos, String notas) {
 		this.nombre = nombre;
@@ -36,19 +26,6 @@ public class DatosEncargo {
 		this.notas = notas;
 	}
 
-	/**
-	 * Valida los datos del encargo. Un encargo es válido si:
-	 * <ul>
-	 *   <li>tiene nombre no vacío,</li>
-	 *   <li>tiene al menos un medio de contacto (teléfono o email no vacío),</li>
-	 *   <li>tiene lugar de entrega no vacío,</li>
-	 *   <li>tiene fecha de entrega informada,</li>
-	 *   <li>si el email está informado, tiene formato válido.</li>
-	 * </ul>
-	 * Los campos {@code alergenos} y {@code notas} son opcionales.
-	 *
-	 * @return true si los datos del encargo son válidos
-	 */
 	public boolean validarEncargo() {
 		if (nombre == null || nombre.trim().isEmpty()) {
 			return false;

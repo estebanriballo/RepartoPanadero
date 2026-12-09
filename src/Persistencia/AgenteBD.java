@@ -3,24 +3,6 @@ package Persistencia;
 import java.sql.*;
 import java.util.*;
 
-/**
- * Agente de acceso a la base de datos (singleton).
- *
- * <p>Envuelve JDBC. Cada operación abre y cierra su propia conexión; además
- * se ofrece una conexión gestionada con {@link #conectar()} /
- * {@link #desconectar()} accesible como {@code mBD}. La conexión se configura
- * con propiedades del sistema ({@code repartopanadero.db.url} / {@code db.url},
- * {@code repartopanadero.db.user} / {@code db.user},
- * {@code repartopanadero.db.password} / {@code db.password}), con valores por
- * defecto {@code jdbc:mysql://localhost:3306/uclm}, usuario {@code root} y
- * contraseña {@code 1234}. El driver se carga por reflexión
- * ({@code com.mysql.cj.jdbc.Driver}, con respaldo {@code com.mysql.jdbc.Driver}),
- * no se requiere dependencia en tiempo de compilación.</p>
- *
- * <p>Ningún método lanza excepciones comprobadas: ante un error de SQL se
- * devuelve {@code -1} (insert/update/delete), un vector vacío (nsert/select)
- * o se deja la conexión sin abrir.</p>
- */
 public class AgenteBD {
 
 	private static AgenteBD mInstancia;
@@ -38,16 +20,10 @@ public class AgenteBD {
 	public AgenteBD() {
 	}
 
-	/**
-	 * Punto de entrada histórico: abre la conexión con la base de datos.
-	 */
 	public void Agente() {
 		conectar();
 	}
 
-	/**
-	 * @return la instancia singleton de {@code AgenteBD}, conectada a la base de datos
-	 */
 	public static synchronized AgenteBD getAgenteBD() {
 		if (mInstancia == null) {
 			mInstancia = new AgenteBD();
@@ -56,10 +32,6 @@ public class AgenteBD {
 		return mInstancia;
 	}
 
-	/**
-	 * Abre la conexión gestionada con la base de datos si no está ya abierta.
-	 * No lanza excepciones: si no se puede conectar, {@code mBD} queda null.
-	 */
 	public synchronized void conectar() {
 		try {
 			if (mBD != null && !mBD.isClosed()) {
@@ -76,9 +48,6 @@ public class AgenteBD {
 		}
 	}
 
-	/**
-	 * Cierra la conexión gestionada, si está abierta. No lanza excepciones.
-	 */
 	public synchronized void desconectar() {
 		try {
 			if (mBD != null && !mBD.isClosed()) {
@@ -91,53 +60,22 @@ public class AgenteBD {
 		}
 	}
 
-	/**
-	 * Ejecuta una sentencia INSERT.
-	 *
-	 * @param SQL sentencia SQL
-	 * @return número de filas afectadas, o -1 si hay error
-	 */
 	public int insert(String SQL) {
 		return ejecutarUpdate(SQL);
 	}
 
-	/**
-	 * Ejecuta una consulta SELECT. (Nombre histórico {@code nsert} conservado.)
-	 *
-	 * @param SQL sentencia SQL SELECT
-	 * @return vector de filas; cada fila es un {@code Vector<Object>} con los
-	 *         valores de las columnas; vacío si no hay resultados o hay error
-	 */
 	public Vector<Object> nsert(String SQL) {
 		return ejecutarQuery(SQL);
 	}
 
-	/**
-	 * Alias de {@link #nsert(String)}.
-	 *
-	 * @param SQL sentencia SQL SELECT
-	 * @return vector de filas
-	 */
 	public Vector<Object> select(String SQL) {
 		return ejecutarQuery(SQL);
 	}
 
-	/**
-	 * Ejecuta una sentencia UPDATE.
-	 *
-	 * @param SQL sentencia SQL
-	 * @return número de filas afectadas, o -1 si hay error
-	 */
 	public int update(String SQL) {
 		return ejecutarUpdate(SQL);
 	}
 
-	/**
-	 * Ejecuta una sentencia DELETE.
-	 *
-	 * @param SQL sentencia SQL
-	 * @return número de filas afectadas, o -1 si hay error
-	 */
 	public int delete(String SQL) {
 		return ejecutarUpdate(SQL);
 	}

@@ -10,13 +10,6 @@ public class Cliente {
 	public Cliente() {
 	}
 
-	/**
-	 *
-	 * @param nombre
-	 * @param teléfono
-	 * @param email
-	 * @param lugarEntrega
-	 */
 	public Cliente(String nombre, String teléfono, String email, String lugarEntrega) {
 		this.nombre = nombre;
 		this.teléfono = teléfono;
@@ -24,12 +17,6 @@ public class Cliente {
 		this.lugarEntrega = lugarEntrega;
 	}
 
-	/**
-	 * Consulta el estado de un pedido por su referencia.
-	 *
-	 * @param referencia referencia del pedido
-	 * @return el estado del pedido, o null si la referencia no existe o es null
-	 */
 	public EstadoPedido consultarEstado(String referencia) {
 		if (referencia == null || referencia.trim().isEmpty()) {
 			return null;

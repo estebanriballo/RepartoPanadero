@@ -10,24 +10,12 @@ public class Usuario {
 	public Usuario() {
 	}
 
-	/**
-	 *
-	 * @param login
-	 * @param contraseña
-	 * @param rol
-	 */
 	public Usuario(String login, String contraseña, String rol) {
 		this.login = login;
 		this.contraseña = contraseña;
 		this.rol = rol;
 	}
 
-	/**
-	 * Intenta autenticar al usuario con su {@code login} y {@code contraseña}
-	 * a través de {@link GestorUsuario}. Si las credenciales son válidas marca
-	 * el usuario como autenticado (y rellena el rol si el gestor lo aporta);
-	 * en caso contrario lo deja como no autenticado. No lanza excepciones.
-	 */
 	public void autenticarse() {
 		Usuario u = null;
 		try {

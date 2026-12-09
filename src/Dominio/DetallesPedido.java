@@ -10,22 +10,11 @@ public class DetallesPedido {
 		this.cantidad = 1;
 	}
 
-	/**
-	 *
-	 * @param cantidad
-	 * @param observaciones
-	 */
 	public DetallesPedido(int cantidad, String observaciones) {
 		this.cantidad = cantidad;
 		this.observaciones = observaciones;
 	}
 
-	/**
-	 *
-	 * @param producto producto del detalle
-	 * @param cantidad cantidad
-	 * @param observaciones observaciones
-	 */
 	public DetallesPedido(Producto producto, int cantidad, String observaciones) {
 		this.producto = producto;
 		this.cantidad = cantidad;
