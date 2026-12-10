@@ -1,0 +1,22 @@
+2
+maria
+clave123
+cliente
+1
+maria
+clave123
+2
+PAN-BARRA
+2
+
+
+Maria López
+600123456
+maria@example.com
+Calle Mayor 1
+2026-12-15 10:00
+ninguno
+pedido de prueba
+
+cerrar
+0
